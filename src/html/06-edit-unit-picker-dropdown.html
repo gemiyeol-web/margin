@@ -1,0 +1,97 @@
+<div id="edit_unitPickerDropdown" class="unit-picker-dropdown absolute left-0 top-full mt-1 w-48 bg-white border border-slate-200 rounded-xl shadow-2xl z-[9999] hidden p-2 grid grid-cols-3 gap-1">
+                            <button type="button" onclick="event.stopPropagation(); selectUnit('edit', 'ml')" class="px-2 py-1.5 text-xs font-bold bg-slate-50 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition">ml</button>
+                            <button type="button" onclick="event.stopPropagation(); selectUnit('edit', 'g')" class="px-2 py-1.5 text-xs font-bold bg-slate-50 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition">g</button>
+                            <button type="button" onclick="event.stopPropagation(); selectUnit('edit', 'L')" class="px-2 py-1.5 text-xs font-bold bg-slate-50 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition">L</button>
+                            <button type="button" onclick="event.stopPropagation(); selectUnit('edit', 'kg')" class="px-2 py-1.5 text-xs font-bold bg-slate-50 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition">kg</button>
+                            <button type="button" onclick="event.stopPropagation(); selectUnit('edit', 'oz')" class="px-2 py-1.5 text-xs font-bold bg-slate-50 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition">oz</button>
+                            <button type="button" onclick="event.stopPropagation(); selectUnit('edit', 'cm')" class="px-2 py-1.5 text-xs font-bold bg-slate-50 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition">cm</button>
+                            <button type="button" onclick="event.stopPropagation(); selectUnit('edit', 'mm')" class="px-2 py-1.5 text-xs font-bold bg-slate-50 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition">mm</button>
+                            <button type="button" onclick="event.stopPropagation(); selectUnit('edit', '매')" class="px-2 py-1.5 text-xs font-bold bg-slate-50 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition">매</button>
+                            <button type="button" onclick="event.stopPropagation(); selectUnit('edit', '개')" class="px-2 py-1.5 text-xs font-bold bg-slate-50 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition">개</button>
+                            <button type="button" onclick="event.stopPropagation(); selectUnit('edit', '포')" class="px-2 py-1.5 text-xs font-bold bg-slate-50 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition">포</button>
+                        </div>
+                    </div>
+                    <div class="col-span-2 sm:col-span-5">
+                        <label class="block text-[11px] font-bold text-slate-700 mb-1">구성 설명</label>
+                        <input type="text" id="edit_composition" class="w-full px-3 py-1.5 text-sm bg-white border border-slate-300 rounded-lg">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div id="editCard_cost" class="p-3.5 rounded-xl bg-blue-50/60 border border-blue-200 space-y-2 transition-all">
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <label class="block text-[11px] font-bold text-blue-950">① 잘넷 매입가 (VAT포함)</label>
+                                <span id="editBadge_costBase" class="hidden px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-blue-600 text-white">기준원가</span>
+                            </div>
+                            <div class="relative">
+                                <input type="text" id="edit_ourPurchaseCost" oninput="handleCurrencyInput(this); calculateEditModal('ourCost');" class="w-full pl-2.5 pr-7 py-1.5 text-sm font-extrabold text-right text-blue-900 bg-white border border-blue-300 rounded-lg">
+                                <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-blue-700">원</span>
+                            </div>
+                            <div id="edit_vatSub_cost" class="text-[10px] text-blue-800 text-right mt-0.5"></div>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-blue-950">② 잘넷 마진율 (%)</label>
+                            <div class="relative">
+                                <input type="number" step="0.1" id="edit_ourMarginRate" oninput="calculateEditModal('ourMarginRate')" class="w-full pl-2.5 pr-6 py-1.5 text-sm font-bold text-right bg-white border border-slate-300 rounded-lg">
+                                <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-700">%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-3.5 rounded-xl bg-amber-50/50 border border-amber-200 space-y-2">
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-700 mb-1">③ 쿠팡 납품가 (VAT포함)</label>
+                            <div class="relative">
+                                <input type="text" id="edit_coupangSupplyPrice" oninput="handleCurrencyInput(this); calculateEditModal('supplyPrice');" class="w-full pl-2.5 pr-7 py-1.5 text-sm font-bold text-right bg-white border border-slate-300 rounded-lg">
+                                <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-700">원</span>
+                            </div>
+                            <div id="edit_vatSub_supply" class="text-[10px] text-slate-500 text-right mt-0.5"></div>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-700">④ 쿠팡 마진율 (%)</label>
+                            <div class="relative">
+                                <input type="number" step="0.1" id="edit_coupangMarginRate" oninput="calculateEditModal('coupangMarginRate')" class="w-full pl-2.5 pr-6 py-1.5 text-sm font-bold text-right bg-white border border-slate-300 rounded-lg">
+                                <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-700">%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="editCard_sale" class="p-3.5 rounded-xl bg-amber-50/80 border-2 border-amber-400 transition-all">
+                        <div class="flex items-center justify-between mb-1">
+                            <label class="block text-xs font-extrabold text-amber-950">⑤ 쿠팡 판매가 (VAT포함)</label>
+                            <span id="editBadge_saleBase" class="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-amber-500 text-white">기준가격</span>
+                        </div>
+                        <div class="relative">
+                            <input type="text" id="edit_coupangSalePrice" oninput="handleCurrencyInput(this); calculateEditModal('salePrice');" class="w-full pl-3 pr-8 py-2 text-base font-extrabold text-right text-amber-950 bg-white border border-amber-300 rounded-lg">
+                            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-amber-800">원</span>
+                        </div>
+                        <div id="edit_vatSub_sale" class="text-[11px] text-slate-600 text-right mt-1"></div>
+                        <div id="edit_unitPriceSub" class="text-[11px] font-bold text-indigo-700 text-right mt-0.5"></div>
+                    </div>
+                </div>
+
+                <div class="space-y-1.5">
+                    <div class="flex items-center justify-between">
+                        <label class="block text-xs font-extrabold text-slate-700 flex items-center gap-1.5">
+                            <i class="fa-solid fa-clipboard-list text-blue-600"></i> 특이사항 및 이력 메모
+                        </label>
+                        <div id="edit_marginSummaryTxt" class="text-xs font-bold text-blue-700"></div>
+                    </div>
+                    <textarea id="edit_memo" rows="2" placeholder="KC인증번호, 마스터박스 입수량, 담당자 연락처, 검수 특이사항 등을 자유롭게 기록하세요." class="w-full px-3 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none resize-y"></textarea>
+                </div>
+
+                <div class="border-t border-slate-200 pt-4">
+                    <div class="flex items-center justify-between mb-3">
+                        <div>
+                            <h4 class="text-xs font-extrabold text-slate-800 flex items-center gap-1.5">
+                                <i class="fa-solid fa-store text-indigo-600"></i> 참고 업체 비교 정보 수정
+                            </h4>
+                            <p class="text-[11px] text-slate-400">컴팩트 2열 그리드로 한눈에 비교하고 간편하게 입력할 수 있습니다.</p>
+                        </div>
+                        <button type="button" onclick="addCompetitorRow('edit_compListContainer', null, 'edit', true)" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-bold transition flex items-center gap-1 shadow-2xs">
+                            <i class="fa-solid fa-plus"></i> 참고업체 추가
+                        </button>
+                    </div>
+                    <!-- 수정 모달에서도 좌우로 너무 길어지지 않도록 2단 컴팩트 그리드 적용 -->
+                    

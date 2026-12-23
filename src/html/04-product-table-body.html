@@ -1,0 +1,103 @@
+<tbody id="productTableBody" class="divide-y divide-slate-200 text-xs"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+</main></div>
+<dialog id="dataPrefs"><div class="glassActions"><h2>데이터 관리</h2><button>닫기</button></div><small>제품과 카테고리를 JSON 파일로 백업하거나 복원합니다.</small><div class="glassActions"><button onclick="exportJSON()"><i data-lucide="download"></i>백업</button><label for="importFileInput"><i data-lucide="upload"></i>불러오기</label>                        <input type="file" id="importFileInput" accept=".json" class="hidden" onchange="importJSON(event)"></div><button onclick="resetSampleData()">샘플 초기화</button></dialog>
+    <!-- =================================================================== -->
+    <!-- MODAL 0: 제품 상세 정보 크게 보기 팝업 -->
+    <!-- =================================================================== -->
+    <div id="productDetailModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-2 sm:p-6 overflow-y-auto">
+        <div class="bg-white rounded-2xl w-[96vw] max-w-[1600px] shadow-2xl border border-slate-200 overflow-hidden my-auto max-h-[92vh] flex flex-col">
+            <!-- Header -->
+            <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between gap-4 shrink-0">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div id="detail_categoryBadge"></div>
+                    <h3 id="detail_productName" class="text-lg sm:text-xl font-extrabold text-white truncate">제품명</h3>
+                    <div id="detail_compBadge"></div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="resetDetailModalToSaved()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-rotate-left"></i> 초기화
+                    </button>
+                    <button id="detail_saveBtn" onclick="saveDetailModalSimChanges()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white transition flex items-center gap-1.5 hidden">
+                        <i class="fa-solid fa-check"></i> 변경사항 저장
+                    </button>
+                    <button id="detail_editBtn" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-blue-600 hover:bg-blue-500 text-white transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-pen-to-square"></i> 전체수정
+                    </button>
+                    <button onclick="closeProductDetailModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition">
+                        <i class="fa-solid fa-xmark text-base"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Body -->
+            <div class="p-6 overflow-y-auto space-y-6 flex-1 bg-slate-50/50">
+                <input type="hidden" id="detail_activeProdId">
+
+                <!-- 1-Row Core Data Table -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
+                    <div class="px-4 py-2.5 bg-slate-800 text-white flex items-center justify-between">
+                        <span class="text-xs font-extrabold flex items-center gap-1.5">
+                            <i class="fa-solid fa-table-columns text-blue-400"></i> ZALNET 제품 원가·마진 1줄 한눈에 보기 (VAT 포함 / 별도 병기)
+                        </span>
+                        <span id="detail_specText" class="text-xs font-bold text-slate-300">입수량 1개</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse whitespace-nowrap min-w-[1000px]">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200 text-[11px] font-extrabold">
+                                    <th class="py-2.5 px-3.5">제품명</th>
+                                    <th class="py-2.5 px-3.5">입수량 · 사이즈 · 구성</th>
+                                    <th class="py-2.5 px-3.5 text-right bg-blue-50/70 text-blue-950 border-l border-slate-200">① 잘넷 매입가</th>
+                                    <th class="py-2.5 px-3.5 text-right bg-blue-50/70 text-blue-950 border-r border-slate-200">② 잘넷 마진</th>
+                                    <th class="py-2.5 px-3.5 text-right bg-amber-50/70 text-amber-950">③ 쿠팡 납품가</th>
+                                    <th class="py-2.5 px-3.5 text-right bg-amber-50/70 text-amber-950">④ 쿠팡 마진</th>
+                                    <th class="py-2.5 px-3.5 text-right bg-amber-100/60 text-amber-950 border-r border-slate-200">⑤ 쿠팡 판매가</th>
+                                    <th class="py-2.5 px-3.5 text-right bg-indigo-50/70 text-indigo-950">⑥ 개당 판매가</th>
+                                </tr>
+                            </thead>
+                            <tbody id="detail_oneRowTableBody" class="text-xs bg-white"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 6-Step Distribution Flow Cards -->
+                <div class="overflow-x-auto pb-1">
+                    <div class="grid grid-cols-6 gap-3 min-w-[1080px] whitespace-nowrap">
+                        <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-3.5 space-y-1">
+                            <div class="text-[11px] font-extrabold text-blue-800">① 잘넷 매입가 (VAT포함)</div>
+                            <div class="relative">
+                                <input type="text" id="detail_input_ourCost" oninput="handleCurrencyInput(this); calculateDetailModalSim('ourCost');" class="w-full pl-2.5 pr-7 py-1.5 text-sm font-extrabold text-right text-slate-900 bg-white border border-blue-300 rounded-lg outline-none">
+                                <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-blue-700">원</span>
+                            </div>
+                            <div id="detail_costExc" class="text-[11px] text-slate-600">별도 0원</div>
+                            <div id="detail_costVat" class="text-[10px] text-slate-400">세액 0원</div>
+                        </div>
+                        <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-3.5 space-y-1">
+                            <div class="text-[11px] font-extrabold text-blue-800">② 잘넷 마진율 (%)</div>
+                            <div class="relative">
+                                <input type="number" step="0.1" id="detail_input_ourMarginRate" oninput="calculateDetailModalSim('ourMarginRate')" class="w-full pl-2.5 pr-6 py-1.5 text-sm font-extrabold text-right text-blue-700 bg-white border border-blue-300 rounded-lg outline-none">
+                                <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-blue-700">%</span>
+                            </div>
+                            <div id="detail_ourMarginInc" class="text-xs font-bold text-slate-800">0원</div>
+                            <div id="detail_ourMarginExc" class="text-[10px] text-slate-500">별도 0원</div>
+                        </div>
+                        <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3.5 space-y-1">
+                            <div class="text-[11px] font-extrabold text-amber-900">③ 쿠팡 납품가 (VAT포함)</div>
+                            <div class="relative">
+                                <input type="text" id="detail_input_supplyPrice" oninput="handleCurrencyInput(this); calculateDetailModalSim('supplyPrice');" class="w-full pl-2.5 pr-7 py-1.5 text-sm font-extrabold text-right text-slate-900 bg-white border border-amber-300 rounded-lg outline-none">
+                                <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-amber-700">원</span>
+                            </div>
+                            <div id="detail_supplyExc" class="text-[11px] text-slate-600">별도 0원</div>
+                            <div id="detail_supplyVat" class="text-[10px] text-slate-400">세액 0원</div>
+                        </div>
+                        <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3.5 space-y-1">
+                            <div class="text-[11px] font-extrabold text-amber-900">④ 쿠팡 마진율 (%)</div>
+                            <div class="relative">
+                                <input type="number" step="0.1" id="detail_input_coupangMarginRate" oninput="calculateDetailModalSim('coupangMarginRate')" class="w-full pl-2.5 pr-6 py-1.5 text-sm font-extrabold text-right text-amber-800 bg-white border border-amber-300 rounded-lg outline-none">
+                                <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-amber-700">%</span>
+                            </div>
+                            

@@ -1,0 +1,99 @@
+<div id="flowHead" class="hidden lg:grid lg:grid-cols-6 gap-3 mb-2 px-1">
+                    <div class="col-span-2 flex items-center justify-between bg-blue-100/80 text-blue-900 px-3 py-1.5 rounded-lg text-[11px] font-extrabold border border-blue-200">
+                        <span><i class="fa-solid fa-building mr-1"></i> STEP 1. 잘넷(자사) 원가 및 마진 구간</span>
+                        <i class="fa-solid fa-angles-right text-blue-500"></i>
+                    </div>
+                    <div class="col-span-3 flex items-center justify-between bg-amber-100/80 text-amber-900 px-3 py-1.5 rounded-lg text-[11px] font-extrabold border border-amber-200">
+                        <span><i class="fa-solid fa-truck-fast mr-1"></i> STEP 2. 쿠팡 로켓 납품 및 마진 · 판매가 구간</span>
+                        <i class="fa-solid fa-angles-right text-amber-600"></i>
+                    </div>
+                    <div class="col-span-1 flex items-center justify-center bg-indigo-100/80 text-indigo-900 px-3 py-1.5 rounded-lg text-[11px] font-extrabold border border-indigo-200">
+                        <span><i class="fa-solid fa-tags mr-1"></i> STEP 3. 소비자 체감 단가</span>
+                    </div>
+                </div>
+
+                <!-- 6-Step Price & Margin Cards with Flow Arrows -->
+                <div id="priceFlow" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 mb-6 relative">
+                    <!-- 1. 잘넷 매입가 -->
+                    <div id="simCard_cost" class="bg-blue-50/70 border border-blue-200 rounded-2xl p-4 space-y-2 relative transition-all">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold text-blue-950">① 잘넷 매입가</span>
+                            <span id="simBadge_costBase" class="hidden px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-blue-600 text-white shadow-2xs">기준원가</span>
+                        </div>
+                        <div>
+                            <div class="relative">
+                                <input type="text" id="sim_ourPurchaseCost" oninput="handleCurrencyInput(this); calculateSim('ourCost');" class="w-full px-3 py-2 text-base font-extrabold text-right text-blue-950 bg-white border border-blue-300 rounded-xl outline-none pr-8">
+                                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-blue-700">원</span>
+                            </div>
+                            <div id="sim_vatSub_cost" class="text-[11px] text-slate-600 text-right mt-1">VAT 별도: 0원</div>
+                        </div>
+                        <div class="hidden lg:flex absolute -right-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-blue-600 text-white items-center justify-center text-[10px] z-10 shadow-xs pointer-events-none">
+                            <i id="simFlowIcon_1" class="fa-solid fa-arrow-left"></i>
+                        </div>
+                    </div>
+
+                    <!-- 2. 잘넷 마진율 -->
+                    <div class="bg-blue-50/70 border border-blue-200 rounded-2xl p-4 space-y-2 relative">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold text-blue-950">② 잘넷 마진율</span>
+                        </div>
+                        <div>
+                            <div class="relative">
+                                <input type="number" step="0.1" id="sim_ourMarginRate" value="25" oninput="calculateSim('ourMarginRate')" class="w-full px-3 py-2 text-base font-extrabold text-right text-blue-900 bg-white border border-blue-300 rounded-xl outline-none pr-7">
+                                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-blue-700">%</span>
+                            </div>
+                            <div id="sim_res_ourMarginInc" class="text-xs font-bold text-slate-800 text-right mt-1">0원</div>
+                            <div id="sim_res_ourMarginExc" class="text-[10px] text-slate-500 text-right">VAT 별도: 0원</div>
+                        </div>
+                        <div class="hidden lg:flex absolute -right-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-slate-800 text-white items-center justify-center text-[10px] z-10 shadow-xs pointer-events-none">
+                            <i id="simFlowIcon_2" class="fa-solid fa-arrow-left"></i>
+                        </div>
+                    </div>
+
+                    <!-- 3. 쿠팡 납품가 -->
+                    <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 space-y-2 relative">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold text-amber-950">③ 쿠팡 납품가</span>
+                        </div>
+                        <div>
+                            <div class="relative">
+                                <input type="text" id="sim_coupangSupplyPrice" oninput="handleCurrencyInput(this); calculateSim('supplyPrice');" class="w-full px-3 py-2 text-base font-extrabold text-right text-amber-950 bg-white border border-amber-300 rounded-xl outline-none pr-8">
+                                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-amber-700">원</span>
+                            </div>
+                            <div id="sim_vatSub_supply" class="text-[11px] text-slate-600 text-right mt-1">VAT 별도: 0원</div>
+                        </div>
+                        <div class="hidden lg:flex absolute -right-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-amber-600 text-white items-center justify-center text-[10px] z-10 shadow-xs pointer-events-none">
+                            <i id="simFlowIcon_3" class="fa-solid fa-arrow-left"></i>
+                        </div>
+                    </div>
+
+                    <!-- 4. 쿠팡 마진율 -->
+                    <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 space-y-2 relative">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold text-amber-950">④ 쿠팡 마진율</span>
+                        </div>
+                        <div>
+                            <div class="relative">
+                                <input type="number" step="0.1" id="sim_coupangMarginRate" value="40" oninput="calculateSim('coupangMarginRate')" class="w-full px-3 py-2 text-base font-extrabold text-right text-amber-900 bg-white border border-amber-300 rounded-xl outline-none pr-7">
+                                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-amber-700">%</span>
+                            </div>
+                            <div id="sim_res_coupangMarginInc" class="text-xs font-bold text-slate-800 text-right mt-1">0원</div>
+                            <div id="sim_res_coupangMarginExc" class="text-[10px] text-slate-500 text-right">VAT 별도: 0원</div>
+                        </div>
+                        <div class="hidden lg:flex absolute -right-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-amber-700 text-white items-center justify-center text-[10px] z-10 shadow-xs pointer-events-none">
+                            <i id="simFlowIcon_4" class="fa-solid fa-arrow-left"></i>
+                        </div>
+                    </div>
+
+                    <!-- 5. 쿠팡 판매가 -->
+                    <div id="simCard_sale" class="bg-amber-100/70 border-2 border-amber-400 rounded-2xl p-4 space-y-2 relative transition-all shadow-xs">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold text-amber-950">⑤ 쿠팡 판매가</span>
+                            <span id="simBadge_saleBase" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-500 text-white shadow-2xs">기준가격</span>
+                        </div>
+                        <div>
+                            <div class="relative">
+                                <input type="text" id="sim_coupangSalePrice" value="10,000" oninput="handleCurrencyInput(this); calculateSim('salePrice');" class="w-full px-3 py-2 text-base font-extrabold text-right text-amber-950 bg-white border border-amber-400 rounded-xl outline-none pr-8">
+                                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-amber-800">원</span>
+                            </div>
+                            

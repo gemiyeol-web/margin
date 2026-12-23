@@ -1,0 +1,116 @@
+<div id="edit_compListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3 items-start"></div>
+                </div>
+            </div>
+
+            <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2 shrink-0">
+                <button type="button" onclick="closeEditProductModal()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-200 hover:bg-slate-300 text-slate-700 transition">취소</button>
+                <button type="button" onclick="saveEditedProduct()" class="px-6 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-check"></i> 수정사항 저장하기
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL 2: 카테고리 & 색상 관리 모달 -->
+    <!-- =================================================================== -->
+    <div id="categoryModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden my-auto">
+            <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-palette text-indigo-400"></i>
+                    <h3 class="text-sm font-extrabold">카테고리 & 색상 관리</h3>
+                </div>
+                <button onclick="closeCategoryModal()" class="text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-5 space-y-5">
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <label class="text-xs font-extrabold text-slate-800">새 카테고리 추가</label>
+                        <button type="button" onclick="assignNextUnusedColorToNewInput()" class="text-[11px] font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> 안 쓰는 색상 자동 선택
+                        </button>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input type="text" id="newCategoryInput" placeholder="새 카테고리명 (예: 캠핑/아웃도어)" onkeydown="if(event.key==='Enter') addCategory()" class="flex-1 px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:ring-2 focus:ring-indigo-500 outline-none">
+                        <div class="flex items-center gap-1.5">
+                            <input type="color" id="newCatColorPicker" value="#3B82F6" oninput="syncNewCatColorFromPicker(this.value)" class="w-9 h-9 rounded-lg border border-slate-300 cursor-pointer bg-white p-0.5 shrink-0">
+                            <input type="text" id="newCatColorText" value="#3B82F6" placeholder="#HEX" oninput="syncNewCatColorFromText(this.value)" class="w-28 px-2.5 py-2 text-xs font-mono font-bold border border-slate-300 rounded-xl bg-white outline-none">
+                            <button onclick="addCategory()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold rounded-xl transition shrink-0">추가</button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="text-[11px] font-semibold text-slate-500 mb-1.5">색상 레퍼런스 팔레트</div>
+                        <div id="colorPaletteChips" class="flex items-center gap-1.5 flex-wrap"></div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-extrabold text-slate-800">등록된 카테고리 목록</span>
+                        <button type="button" onclick="autoAssignUniqueColorsAll()" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition flex items-center gap-1">
+                            <i class="fa-solid fa-shuffle"></i> 전체 색상 겹치지 않게 일괄 배정
+                        </button>
+                    </div>
+                    <div id="categoryManagerList" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+                </div>
+            </div>
+
+            <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end">
+                <button onclick="closeCategoryModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 text-white hover:bg-slate-700 transition">닫기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL 3: 가격 경쟁력 등급 기준 안내 팝업 -->
+    <!-- =================================================================== -->
+    <div id="ratingCriteriaModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-circle-info text-blue-600"></i> 가격 경쟁력 등급 산정 기준
+                </h3>
+                <button onclick="closeRatingCriteriaModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="space-y-3 text-xs text-slate-700">
+                <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1">
+                    <div class="font-extrabold text-emerald-800">가성비 우수 🟢</div>
+                    <p class="text-slate-600">등록된 참고 업체들의 평균 개당 단가 대비 당사 쿠팡 판매가(개당)가 <strong>3% 이상 저렴</strong>한 경우</p>
+                </div>
+                <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 space-y-1">
+                    <div class="font-extrabold text-amber-800">시장 적정 🟡</div>
+                    <p class="text-slate-600">참고 업체 평균 개당 단가 대비 <strong>±3% 이내</strong>로 가격이 형성되어 시장 경쟁력이 적정한 경우</p>
+                </div>
+                <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 space-y-1">
+                    <div class="font-extrabold text-rose-800">가격 방어 필요 🔴</div>
+                    <p class="text-slate-600">참고 업체 평균 개당 단가 대비 당사 판매가가 <strong>3% 이상 비싸</strong> 가격 인하 검토나 방어가 필요한 경우</p>
+                </div>
+            </div>
+            <div class="flex justify-end pt-2">
+                <button onclick="closeRatingCriteriaModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 text-white hover:bg-slate-700 transition">확인</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Confirm Modal -->
+    <div id="confirmModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200">
+            <h3 id="confirmModalTitle" class="text-base font-bold text-slate-900 mb-2">확인</h3>
+            <p id="confirmModalMessage" class="text-xs sm:text-sm text-slate-600 mb-5 leading-relaxed"></p>
+            <div class="flex justify-end gap-2">
+                <button id="confirmModalCancel" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">취소</button>
+                <button id="confirmModalOk" class="px-4 py-2 rounded-xl text-xs font-bold bg-red-600 hover:bg-red-700 text-white transition">확인</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    
+
+    <script>

@@ -1,0 +1,109 @@
+<div id="detail_coupangMarginInc" class="text-xs font-bold text-slate-800">0원</div>
+                            <div id="detail_coupangMarginExc" class="text-[10px] text-slate-500">별도 0원</div>
+                        </div>
+                        <div class="bg-amber-100/70 border border-amber-300 rounded-xl p-3.5 space-y-1">
+                            <div class="text-[11px] font-extrabold text-amber-950">⑤ 쿠팡 판매가 (VAT포함)</div>
+                            <div class="relative">
+                                <input type="text" id="detail_input_salePrice" oninput="handleCurrencyInput(this); calculateDetailModalSim('salePrice');" class="w-full pl-2.5 pr-7 py-1.5 text-sm font-extrabold text-right text-amber-950 bg-white border border-amber-400 rounded-lg outline-none">
+                                <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-amber-800">원</span>
+                            </div>
+                            <div id="detail_saleExc" class="text-[11px] text-slate-700">별도 0원</div>
+                            <div id="detail_saleVat" class="text-[10px] text-slate-500">세액 0원</div>
+                        </div>
+                        <div class="bg-indigo-50/80 border border-indigo-200 rounded-xl p-3.5 space-y-1">
+                            <div class="text-[11px] font-extrabold text-indigo-900">⑥ 개당 판매가</div>
+                            <div id="detail_perItemInc" class="text-base font-extrabold text-indigo-950 mt-1">0원</div>
+                            <div id="detail_perItemExc" class="text-[11px] text-slate-600">별도 0원</div>
+                            <div id="detail_perUnitLabel" class="text-[10px] font-bold text-indigo-700"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Special Notes & History Memo Box -->
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs space-y-2">
+                    <h4 class="text-xs font-extrabold text-slate-700 flex items-center gap-1.5">
+                        <i class="fa-regular fa-note-sticky text-blue-600"></i> 특이사항 및 이력 메모
+                    </h4>
+                    <div id="detail_memoBox" class="text-xs sm:text-sm text-slate-700 bg-slate-50 p-3.5 rounded-xl border border-slate-200 min-h-[56px] font-medium whitespace-pre-line"></div>
+                </div>
+
+                <!-- Reference Vendors Table inside Detail Modal -->
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="text-xs font-extrabold text-slate-700 flex items-center gap-1.5">
+                            <i class="fa-solid fa-scale-balanced text-indigo-600"></i> 등록된 참고 업체 비교 목록
+                        </h4>
+                        <span id="detail_compSummaryTxt" class="text-xs font-bold text-slate-500"></span>
+                    </div>
+                    <div id="detail_compListContainer" class="overflow-x-auto"></div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="px-6 py-3.5 bg-white border-t border-slate-200 flex justify-end">
+                <button onclick="closeProductDetailModal()" class="px-5 py-2 rounded-xl text-xs font-extrabold bg-slate-800 hover:bg-slate-700 text-white transition">닫기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL 1: 제품 수정 팝업 모달 (컴팩트 Max-W-5XL 1024px 적용으로 입력 동선 최적화) -->
+    <!-- =================================================================== -->
+    <div id="editProductModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-2 sm:p-6 overflow-y-auto">
+        <div class="bg-white rounded-2xl w-[96vw] max-w-5xl shadow-2xl border border-slate-200 overflow-hidden my-auto max-h-[92vh] flex flex-col">
+            <div class="px-6 py-4 bg-slate-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-sm shrink-0">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </span>
+                    <div>
+                        <h3 class="text-base font-extrabold">등록 제품 정보 수정</h3>
+                        <p id="edit_modeDescText" class="text-[11px] text-slate-300">🔄 역산 모드(판매가 기준)로 원가 및 마진을 계산합니다.</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 self-end sm:self-auto">
+                    <!-- 수정 모달 내 역산 / 정산 원클릭 단일 토글 버튼 -->
+                    <button type="button" id="editModeToggleBtn" onclick="toggleEditCalcMode()" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 text-white shadow-xs cursor-pointer">
+                        <i id="editModeToggleIcon" class="fa-solid fa-arrow-rotate-left"></i>
+                        <span id="editModeToggleText">역산</span>
+                    </button>
+                    <button onclick="closeEditProductModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="p-5 sm:p-6 overflow-y-auto space-y-5 flex-1">
+                <input type="hidden" id="edit_id">
+
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                    <div class="sm:col-span-3">
+                        <label class="block text-xs font-bold text-slate-700 mb-1">카테고리</label>
+                        <select id="edit_category" class="category-select-dropdown w-full px-3 py-2 text-sm font-semibold border border-slate-300 rounded-xl bg-white outline-none"></select>
+                    </div>
+                    <div class="sm:col-span-6">
+                        <label class="block text-xs font-bold text-slate-700 mb-1">제품명 <span class="text-red-500">*</span></label>
+                        <input type="text" id="edit_name" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="sm:col-span-3">
+                        <label class="block text-xs font-bold text-slate-700 mb-1">개발 검토일</label>
+                        <input type="text" id="edit_reviewDate" placeholder="YYYY-MM-DD" onfocus="this.type='date'" onblur="if(!this.value) this.type='text'" class="w-full px-3 py-2 text-sm font-semibold border border-slate-300 rounded-xl bg-white outline-none">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-12 gap-3 bg-blue-50/50 p-3.5 rounded-xl border border-blue-100">
+                    <div class="col-span-1 sm:col-span-2">
+                        <label class="block text-[11px] font-bold text-slate-700 mb-1">입수량</label>
+                        <input type="number" id="edit_qty" min="1" step="1" oninput="calculateEditModal('salePrice')" class="w-full px-2.5 py-1.5 text-sm font-extrabold text-right bg-white border border-slate-300 rounded-lg">
+                    </div>
+                    <div class="col-span-1 sm:col-span-3">
+                        <label class="block text-[11px] font-bold text-slate-700 mb-1">사이즈/용량 수치</label>
+                        <input type="number" id="edit_sizeVal" step="any" oninput="calculateEditModal('salePrice')" class="w-full px-2.5 py-1.5 text-sm font-bold text-right bg-white border border-slate-300 rounded-lg">
+                    </div>
+                    <div class="col-span-1 sm:col-span-2 relative z-40">
+                        <label class="block text-[11px] font-bold text-slate-700 mb-1">단위</label>
+                        <div class="relative">
+                            <input type="text" id="edit_sizeUnit" readonly onclick="event.stopPropagation(); toggleUnitPicker('edit_unitPickerDropdown')" class="w-full px-2 py-1.5 text-sm font-bold text-center bg-white border border-slate-300 rounded-lg cursor-pointer hover:border-blue-500">
+                            <span class="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none"><i class="fa-solid fa-chevron-down"></i></span>
+                        </div>
+                        

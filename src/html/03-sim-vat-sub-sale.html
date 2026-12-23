@@ -1,0 +1,148 @@
+<div id="sim_vatSub_sale" class="text-[11px] text-slate-700 text-right mt-1">VAT 별도: 9,091원</div>
+                        </div>
+                        <div class="hidden lg:flex absolute -right-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-indigo-600 text-white items-center justify-center text-[10px] z-10 shadow-xs pointer-events-none">
+                            <i class="fa-solid fa-divide"></i>
+                        </div>
+                    </div>
+
+                    <!-- 6. 개당 판매가 -->
+                    <div class="bg-indigo-50/80 border border-indigo-200 rounded-2xl p-4 space-y-2 flex flex-col justify-between">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold text-indigo-950">⑥ 개당 판매가</span>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-200 text-indigo-800">단위비교</span>
+                        </div>
+                        <div>
+                            <div id="sim_res_perItemPrice" class="text-base font-extrabold text-indigo-950 text-right">10,000원</div>
+                            <div id="sim_res_perItemExc" class="text-[11px] text-slate-600 text-right mt-1">VAT 별도: 9,091원</div>
+                            <div id="sim_res_perSizeBadge" class="text-[10px] font-bold text-indigo-700 text-right mt-0.5">입수량 1개</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Reference Vendors (Competitors) Comparison Section (2-Column Compact Grid Applied) -->
+                <div class="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200 mb-6 space-y-3">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center text-xs font-extrabold">
+                                <i class="fa-solid fa-store"></i>
+                            </span>
+                            <div>
+                                <h3 class="text-xs sm:text-sm font-extrabold text-slate-800">참고 업체 비교 등록</h3>
+                                <p class="text-[11px] text-slate-500">유사 경쟁사 상품의 판매가와 규격을 컴팩트 2단 카드로 편리하게 입력하여 개당 단가를 비교합니다.</p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="addCompetitorRow('sim_compListContainer', null, 'sim', true)" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 shadow-xs">
+                            <i class="fa-solid fa-plus"></i> 참고업체 추가
+                        </button>
+                    </div>
+                    <!-- 2단 그리드 배치로 가로 길이를 절반으로 줄여 시선 이동 최소화 -->
+                    <div id="sim_compListContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-3 items-start"></div>
+                </div>
+
+                <!-- Special Notes / Memo -->
+                <div class="space-y-1.5 mb-6">
+                    <label class="block text-xs font-extrabold text-slate-700 flex items-center gap-1.5">
+                        <i class="fa-regular fa-note-sticky text-blue-600"></i> 특이사항 및 이력 메모 (KC인증 / 포장사양 / 공장담당자 / 샘플검수 등)
+                    </label>
+                    <textarea id="sim_memo" rows="2" oninput="saveSimDraft()" placeholder="KC인증번호, 마스터박스 입수량, 담당자 연락처, 검수 특이사항 등을 자유롭게 기록하세요." class="w-full px-3.5 py-2.5 text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none resize-y"></textarea>
+                </div>
+
+                <!-- Bottom Save Button -->
+                <div class="flex flex-wrap gap-y-2 items-center justify-between pt-4 border-t border-slate-100">
+                    <div class="flex items-center gap-2">
+                        <span id="sim_profitStatusBadge" class="text-[11px] font-bold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">양호한 마진 구간</span>
+                    </div>
+                    <div class="flex flex-wrap gap-y-2 items-center gap-2">
+                        <button onclick="resetSimForm(true)" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">입력 초기화</button>
+                        <button onclick="saveNewProductFromSim()" class="px-6 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-blue-600 hover:bg-blue-700 text-white shadow-md transition flex items-center gap-2">
+                            <i class="fa-solid fa-bookmark"></i> 제품 리스트에 등록하기
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- TAB 2: 등록된 제품 리스트 -->
+        <!-- =================================================================== -->
+        <section id="tabSection_list" class="space-y-5 hidden">
+            <!-- Filter & Toolbar Header -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 flex flex-col gap-4">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                    <!-- Search & VAT Toggle -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-1">
+                        <div class="relative flex-1 max-w-md">
+                            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                            </span>
+                            <input type="text" id="listSearchInput" oninput="renderProductList()" placeholder="제품명, 상세구성, 메모 검색..." class="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-200 cursor-pointer select-none">
+                            <input type="checkbox" checked onchange="toggleVatSubDisplay(this.checked)" class="w-4 h-4 rounded accent-blue-600 cursor-pointer">
+                            <span class="text-xs font-bold text-slate-700">VAT 별도 금액 함께 보기</span>
+                        </label>
+                    </div>
+
+                    <!-- Batch Actions -->
+                    <div class="flex flex-wrap gap-y-2 items-center gap-2 shrink-0">
+                        <span id="selectedCountLabel" class="text-xs font-extrabold text-slate-600 px-2">선택: 0건</span>
+                        <button onclick="exportSelectedToExcelWithFormulas()" class="px-3.5 py-2.5 text-xs sm:text-sm font-extrabold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-xl transition flex items-center gap-1.5 shadow-2xs">
+                            <i class="fa-solid fa-file-excel"></i>
+                            <span>엑셀↓</span>
+                        </button>
+                        <button onclick="deleteSelectedProducts()" class="px-3.5 py-2.5 text-xs sm:text-sm font-bold text-red-600 bg-red-50 hover:bg-red-100 border border-red-200 rounded-xl transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-trash-can"></i>
+                            <span>선택삭제</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div id="categoryFilterPills" class="flex items-center gap-2 flex-wrap pt-2 border-t border-slate-100"></div>
+            </div>
+
+            <!-- Products Table Container -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse whitespace-nowrap min-w-[1400px]">
+                        <thead>
+                            <tr class="bg-slate-900 text-white border-b border-slate-800 text-xs font-extrabold select-none">
+                                <th class="py-3.5 px-3 text-center w-10 sticky left-0 z-20 bg-slate-900">
+                                    <input type="checkbox" onchange="toggleSelectAll(this)" class="w-4 h-4 rounded accent-blue-500 cursor-pointer" title="전체 선택/해제">
+                                </th>
+                                <th class="py-3.5 px-3 cursor-pointer hover:bg-slate-800 transition" onclick="sortProductList('category')">
+                                    카테고리 <i data-col="category" class="fa-solid fa-sort text-[10px] sort-icon ml-1 text-slate-400"></i>
+                                </th>
+                                <th class="py-3.5 px-3 cursor-pointer hover:bg-slate-800 transition" onclick="sortProductList('reviewDate')">
+                                    개발일 <i data-col="reviewDate" class="fa-solid fa-sort text-[10px] sort-icon ml-1 text-slate-400"></i>
+                                </th>
+                                <th class="py-3.5 px-3 cursor-pointer hover:bg-slate-800 transition sticky left-10 z-20 bg-slate-900 sticky-col-shadow" onclick="sortProductList('name')">
+                                    제품명 및 스펙 <i data-col="name" class="fa-solid fa-sort text-[10px] sort-icon ml-1 text-slate-400"></i>
+                                </th>
+                                <th class="py-3.5 px-3 text-center cursor-pointer hover:bg-slate-800 transition" onclick="sortProductList('competitiveness')">
+                                    가격 경쟁력 <i data-col="competitiveness" class="fa-solid fa-sort text-[10px] sort-icon ml-1 text-slate-400"></i>
+                                </th>
+                                <th class="py-3.5 px-3 text-right bg-slate-800/90 border-l border-slate-700 cursor-pointer hover:bg-slate-700 transition" onclick="sortProductList('ourPurchaseCost')">
+                                    ① 잘넷 매입가 <i data-col="ourPurchaseCost" class="fa-solid fa-sort text-[10px] sort-icon ml-1 text-slate-400"></i>
+                                </th>
+                                <th class="py-3.5 px-3 text-right bg-slate-800/90 border-r border-slate-700 cursor-pointer hover:bg-slate-700 transition" onclick="sortProductList('ourMarginRate')">
+                                    ② 잘넷 마진 <i data-col="ourMarginRate" class="fa-solid fa-sort text-[10px] sort-icon ml-1 text-slate-400"></i>
+                                </th>
+                                <th class="py-3.5 px-3 text-right cursor-pointer hover:bg-slate-800 transition" onclick="sortProductList('coupangSupplyPrice')">
+                                    ③ 쿠팡 납품가 <i data-col="coupangSupplyPrice" class="fa-solid fa-sort text-[10px] sort-icon ml-1 text-slate-400"></i>
+                                </th>
+                                <th class="py-3.5 px-3 text-right cursor-pointer hover:bg-slate-800 transition" onclick="sortProductList('coupangMarginRate')">
+                                    ④ 쿠팡 마진 <i data-col="coupangMarginRate" class="fa-solid fa-sort text-[10px] sort-icon ml-1 text-slate-400"></i>
+                                </th>
+                                <th class="py-3.5 px-3 text-right border-r border-slate-700 cursor-pointer hover:bg-slate-800 transition text-amber-300" onclick="sortProductList('coupangSalePrice')">
+                                    ⑤ 쿠팡 판매가 <i data-col="coupangSalePrice" class="fa-solid fa-sort text-[10px] sort-icon ml-1 text-slate-400"></i>
+                                </th>
+                                <th class="py-3.5 px-3 text-right cursor-pointer hover:bg-slate-800 transition text-indigo-300" onclick="sortProductList('unitPrice')">
+                                    ⑥ 개당 판매가 <i data-col="unitPrice" class="fa-solid fa-sort text-[10px] sort-icon ml-1 text-slate-400"></i>
+                                </th>
+                                <th class="py-3.5 px-3 text-center cursor-pointer hover:bg-slate-800 transition" onclick="sortProductList('compCount')">
+                                    참고업체 <i data-col="compCount" class="fa-solid fa-sort text-[10px] sort-icon ml-1 text-slate-400"></i>
+                                </th>
+                                <th class="py-3.5 px-3 text-center">관리</th>
+                            </tr>
+                        </thead>
+                        

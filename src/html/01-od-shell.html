@@ -1,0 +1,91 @@
+</style></head>
+<body data-app="margin">
+<div id="odShell"><aside id="odRail">
+<div class="od-brand"><strong>Margin<span>Desk</span></strong><button id="odFold" aria-label="사이드바 접기"><i data-lucide="menu"></i></button></div>
+<small>워크스페이스</small><div id="odLens"></div>
+<button class="od-nav" id="mainTabBtn_sim" aria-current="page" aria-label="마진 시뮬레이터" onclick="switchMainTab('sim')"><i data-lucide="calculator"></i><span>마진 시뮬레이터</span></button>
+<button class="od-nav" id="mainTabBtn_list" aria-current="false" aria-label="등록 제품" onclick="switchMainTab('list')"><i data-lucide="package"></i><span>등록 제품</span><b id="navProductCountBadge">0</b></button>
+<div class="od-foot"></div><button class="od-nav" id="catOpen" aria-current="false" aria-label="카테고리 관리" onclick="openCategoryModal()"><i data-lucide="tags"></i><span>카테고리 관리</span></button>
+<button class="od-nav" id="dataPrefsOpen" aria-current="false" aria-label="설정" onclick=""><i data-lucide="settings"></i><span>설정</span></button>
+<div id="odTheme" class="od-track"><button class="zalnet-theme-opt" data-theme-pref="sync" aria-label="런처 연동" onclick="setZalnetAppThemePref('sync')"><i data-lucide="monitor"></i></button><button class="zalnet-theme-opt" data-theme-pref="light" aria-label="라이트" onclick="setZalnetAppThemePref('light')"><i data-lucide="sun"></i></button><button class="zalnet-theme-opt" data-theme-pref="dark" aria-label="다크" onclick="setZalnetAppThemePref('dark')"><i data-lucide="moon"></i></button></div></aside>
+<main class="deskMain"><div class="od-heading"><h1 id="deskTitle">마진 시뮬레이터</h1><button id="deskSummary"><i data-lucide="chart-column"></i>요약 카드<i data-lucide="chevron-down"></i></button></div>
+<div id="deskCards"><div><span><em id="kl0" style="font-style:normal">잘넷 매입가</em><i data-lucide="shopping-cart"></i></span><strong id="kv0">0</strong></div>
+<div><span><em id="kl1" style="font-style:normal">쿠팡 공급가</em><i data-lucide="truck"></i></span><strong id="kv1">0</strong></div>
+<div><span><em id="kl2" style="font-style:normal">판매가</em><i data-lucide="tag"></i></span><strong id="kv2">0</strong></div>
+<div><span><em id="kl3" style="font-style:normal">잘넷 마진</em><i data-lucide="chart-no-axes-combined"></i></span><strong id="kv3">0</strong></div></div>
+        <section id="tabSection_sim" class="space-y-6">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-100">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">계산 기준</h2>
+                            <span id="draftStatusIndicator" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-500 flex items-center gap-1">
+                                <i class="fa-solid fa-cloud-arrow-up text-[10px] text-blue-500"></i> 자동 임시보관 작동중
+                            </span>
+                        </div>
+                        <p id="sim_modeDescText" class="text-xs text-slate-500 mt-0.5">🔄 <strong>역산 모드:</strong> 쿠팡 판매가를 기준으로 마진율을 차감하여 납품가와 매입원가를 역산합니다.</p>
+                    </div>
+
+
+<div id="modeSwitch" class="od-track"><button id="reverse" onclick="setSimCalcMode('reverse')">판매가 역산</button><button id="forward" onclick="setSimCalcMode('forward')">매입가 정산</button></div>
+
+
+
+                </div>
+
+                <!-- Product Basic Info Input -->
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 mb-6">
+                    <div class="sm:col-span-3">
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">카테고리</label>
+                        <select id="sim_category" onchange="saveSimDraft()" class="category-select-dropdown w-full px-3 py-2.5 text-sm font-semibold border border-slate-300 rounded-xl bg-white outline-none focus:ring-2 focus:ring-blue-500"></select>
+                    </div>
+                    <div class="sm:col-span-6">
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">제품명 <span class="text-red-500">*</span></label>
+                        <input type="text" id="sim_name" value="에어프라이어 종이호일" oninput="saveSimDraft()" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="sm:col-span-3">
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">개발 검토일</label>
+                        <div class="relative">
+                            <input type="text" id="sim_reviewDate" placeholder="YYYY-MM-DD" onfocus="this.type='date'" onblur="if(!this.value) this.type='text'" onchange="saveSimDraft()" class="w-full px-3 py-2.5 text-sm font-bold text-slate-800 border border-slate-300 rounded-xl bg-white outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 입수량, 사이즈, 단위, 구성 -->
+                <div class="grid grid-cols-2 sm:grid-cols-12 gap-3 bg-blue-50/50 p-4 rounded-xl border border-blue-100 mb-6">
+                    <div class="col-span-1 sm:col-span-2">
+                        <label class="block text-xs font-bold text-slate-700 mb-1">입수량 (개)</label>
+                        <input type="number" id="sim_qty" min="1" step="1" value="1" oninput="calculateSim('salePrice')" class="w-full px-3 py-2 text-sm font-extrabold text-right bg-white border border-slate-300 rounded-lg outline-none">
+                    </div>
+                    <div class="col-span-1 sm:col-span-3">
+                        <label class="block text-xs font-bold text-slate-700 mb-1">사이즈/용량 수치</label>
+                        <input type="number" id="sim_sizeVal" step="any" placeholder="예: 500" oninput="calculateSim('salePrice')" class="w-full px-3 py-2 text-sm font-bold text-right bg-white border border-slate-300 rounded-lg outline-none">
+                    </div>
+                    <div class="col-span-1 sm:col-span-2 relative z-40">
+                        <label class="block text-xs font-bold text-slate-700 mb-1">단위</label>
+                        <div class="relative">
+                            <input type="text" id="sim_sizeUnit" value="ml" readonly onclick="event.stopPropagation(); toggleUnitPicker('sim_unitPickerDropdown')" class="w-full px-2 py-2 text-sm font-bold text-center bg-white border border-slate-300 rounded-lg outline-none cursor-pointer hover:border-blue-500 transition">
+                            <span class="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none"><i class="fa-solid fa-chevron-down"></i></span>
+                        </div>
+                        <!-- Unit Picker Popup List -->
+                        <div id="sim_unitPickerDropdown" class="unit-picker-dropdown absolute left-0 top-full mt-1 w-48 bg-white border border-slate-200 rounded-xl shadow-2xl z-[9999] hidden p-2 grid grid-cols-3 gap-1">
+                            <button type="button" onclick="event.stopPropagation(); selectUnit('sim', 'ml')" class="px-2 py-1.5 text-xs font-bold bg-slate-50 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition">ml</button>
+                            <button type="button" onclick="event.stopPropagation(); selectUnit('sim', 'g')" class="px-2 py-1.5 text-xs font-bold bg-slate-50 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition">g</button>
+                            <button type="button" onclick="event.stopPropagation(); selectUnit('sim', 'L')" class="px-2 py-1.5 text-xs font-bold bg-slate-50 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition">L</button>
+                            <button type="button" onclick="event.stopPropagation(); selectUnit('sim', 'kg')" class="px-2 py-1.5 text-xs font-bold bg-slate-50 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition">kg</button>
+                            <button type="button" onclick="event.stopPropagation(); selectUnit('sim', 'oz')" class="px-2 py-1.5 text-xs font-bold bg-slate-50 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition">oz</button>
+                            <button type="button" onclick="event.stopPropagation(); selectUnit('sim', 'cm')" class="px-2 py-1.5 text-xs font-bold bg-slate-50 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition">cm</button>
+                            <button type="button" onclick="event.stopPropagation(); selectUnit('sim', 'mm')" class="px-2 py-1.5 text-xs font-bold bg-slate-50 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition">mm</button>
+                            <button type="button" onclick="event.stopPropagation(); selectUnit('sim', '매')" class="px-2 py-1.5 text-xs font-bold bg-slate-50 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition">매</button>
+                            <button type="button" onclick="event.stopPropagation(); selectUnit('sim', '개')" class="px-2 py-1.5 text-xs font-bold bg-slate-50 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition">개</button>
+                            <button type="button" onclick="event.stopPropagation(); selectUnit('sim', '포')" class="px-2 py-1.5 text-xs font-bold bg-slate-50 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition">포</button>
+                        </div>
+                    </div>
+                    <div class="col-span-3 sm:col-span-5">
+                        <label class="block text-xs font-bold text-slate-700 mb-1">상세 구성 설명</label>
+                        <input type="text" id="sim_composition" value="50매 X 2입" oninput="saveSimDraft()" placeholder="예: 50매 X 2입" class="w-full px-3.5 py-2 text-sm bg-white border border-slate-300 rounded-lg outline-none">
+                    </div>
+                </div>
+
+                <!-- 6-Step Flow Visual Group Header (UX 개선 1: 단계별 그룹핑 및 화살표 연결) -->
+                
