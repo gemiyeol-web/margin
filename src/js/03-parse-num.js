@@ -172,7 +172,7 @@ function showDeskTotals(key,values){
             const secList = document.getElementById('tabSection_list');
             const btnSim = document.getElementById('mainTabBtn_sim');
             const btnList = document.getElementById('mainTabBtn_list');
-            const badge = document.getElementById('navProductCountBadge');
+
 btnSim.setAttribute('aria-current',tab==='sim'?'page':'false');
 btnList.setAttribute('aria-current',tab==='list'?'page':'false');
 window.refreshGlass?.(true);window.scrollTo(0,0);

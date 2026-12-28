@@ -150,6 +150,7 @@ function updateCompetitorRowsComparison(containerId, ourPerItemPrice) {
 
         function renderProductList() {
             updateNavCount();
+            if (document.getElementById('tabSection_list').classList.contains('hidden')) return;
             const tbody = document.getElementById('productTableBody');
             const query = (document.getElementById('listSearchInput')?.value || '').trim().toLowerCase();
 
@@ -192,12 +193,13 @@ showDeskTotals('list',[filtered.length+'종',filtered.length?(filtered.reduce((s
             });
 
             if (filtered.length === 0) {
+                deskRows.clear(tbody);
                 tbody.innerHTML = `<tr><td colspan="13" class="py-12 text-center text-slate-400"><i class="fa-solid fa-box-open text-2xl mb-2 block"></i>조건에 맞는 등록 제품이 없습니다.</td></tr>`;
                 updateSelectedCountUI();
                 return;
             }
 
-            tbody.innerHTML = filtered.map(prod => {
+            deskRows.render(tbody,filtered,prod => {
                 const isChecked = selectedProductIds.has(prod.id) ? 'checked' : '';
                 const isExpanded = expandedCompProductIds.has(prod.id);
                 const vatCost = getVatBreakdown(prod.ourPurchaseCost);
@@ -320,7 +322,7 @@ showDeskTotals('list',[filtered.length+'종',filtered.length?(filtered.reduce((s
                     </tr>
                     ${accordionRowHtml}
                 `;
-            }).join('');
+            },66);
             updateSelectedCountUI();
         }
 
