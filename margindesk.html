@@ -1,6 +1,53 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+<style id="desk-reset-controls">/* Shared reset controls. Keep hidden/disabled behavior in the owning app. */
+@layer deskReset {
+  :root {
+    --reset-glass:linear-gradient(155deg,#ffffffed,#eef6ffb8);
+    --reset-edge:#ffffffde;
+    --reset-filter:#175ab3;
+    --reset-data:#be2443;
+    --reset-form:#384f70;
+  }
+  :root:is(.dark,.theme-dark,.zalnet-dark,[data-theme="dark"],:has(>body:is(.dark,.zalnet-dark,[data-theme="dark"]))) {
+    --reset-glass:linear-gradient(155deg,#384f6ff0,#22334de8);
+    --reset-edge:#ffffff42;
+    --reset-filter:#9ecbff;
+    --reset-data:#ffacba;
+    --reset-form:#e1edff;
+  }
+  button[data-desk-reset] {
+    --reset-color:var(--reset-form);
+    box-sizing:border-box!important;
+    width:auto!important; min-width:max-content!important; max-width:none!important;
+    height:34px!important; min-height:34px!important; max-height:none!important;
+    padding:0 12px!important; gap:0!important;
+    align-items:center!important; justify-content:center!important;
+    border:1px solid var(--reset-edge)!important; border-radius:999px!important;
+    background:var(--reset-glass)!important;
+    color:var(--reset-color)!important; -webkit-text-fill-color:currentColor!important;
+    box-shadow:inset 0 1px 1px #ffffff30,0 2px 6px #14356816!important;
+    font:650 12px/1.25 Pretendard,"Malgun Gothic",sans-serif!important;
+    text-align:center!important; white-space:nowrap!important; text-decoration:none!important;letter-spacing:-.2px!important;
+    cursor:pointer!important; transform:none!important;transition:box-shadow .16s,border-color .16s!important;
+  }
+  button[data-desk-reset="filter"] {--reset-color:var(--reset-filter)}
+  button[data-desk-reset="data"] {--reset-color:var(--reset-data)}
+  button[data-desk-reset]::before {
+    content:""!important;position:static!important;display:inline-block!important;
+    width:14px!important;height:14px!important;vertical-align:-2px!important;
+    margin:0 5px 0 0!important;background:currentColor!important;opacity:1!important;
+    mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='M3 11a9 9 0 1 1 2.6 7M3 4v7h7'/%3E%3C/svg%3E") center/contain no-repeat!important;
+  }
+  button[data-desk-reset]:enabled:hover {border-color:color-mix(in srgb,currentColor 40%,transparent)!important;box-shadow:inset 0 0 0 30px color-mix(in srgb,currentColor 6%,transparent),0 3px 8px #1435681a!important}
+  button[data-desk-reset]:focus-visible {outline:2px solid currentColor!important;outline-offset:2px!important}
+  button[data-desk-reset]:disabled {opacity:.54!important;cursor:default!important;box-shadow:none!important}
+  .desk-reset-row {display:flex!important;flex-flow:row wrap!important;align-items:center!important;justify-content:space-between!important;gap:6px!important;width:100%!important;font-size:12px!important;font-weight:600!important}
+  .desk-reset-row+.desk-reset-row {border-top:1px solid #7896b52e!important;padding-top:6px!important}
+}
+</style>
+
 
 <style id="zalnet-series-v910-boot-guard-css">html.zalnet-v910-booting{background-color:#f8fafc}html.zalnet-v910-booting.zalnet-v910-boot-dark{background-color:#0b1120}html.zalnet-v910-booting body{opacity:0;pointer-events:none;animation:zalnetV910FailSafe 0.10s ease-out 0.72s forwards}html.zalnet-v910-revealing body{opacity:1;pointer-events:auto;transition:opacity 0.10s ease-out}@keyframes zalnetV910FailSafe{to{opacity:1;pointer-events:auto}}</style>
 <script id="zalnet-series-v910-boot-guard-js">
@@ -623,7 +670,7 @@ body :is([class*=text-amber-],[class*=text-orange-]){color:#914411!important}
                         <span id="sim_profitStatusBadge" class="text-[11px] font-bold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">양호한 마진 구간</span>
                     </div>
                     <div class="flex flex-wrap gap-y-2 items-center gap-2">
-                        <button onclick="resetSimForm(true)" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">입력 초기화</button>
+                        <button data-desk-reset="form" onclick="resetSimForm(true)" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">입력 초기화</button>
                         <button onclick="saveNewProductFromSim()" class="px-6 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-blue-600 hover:bg-blue-700 text-white shadow-md transition flex items-center gap-2">
                             <i class="fa-solid fa-bookmark"></i> 제품 리스트에 등록하기
                         </button>
@@ -722,7 +769,7 @@ body :is([class*=text-amber-],[class*=text-orange-]){color:#914411!important}
             </div>
         </section>
 </main></div>
-<dialog id="dataPrefs"><div class="glassActions"><h2>데이터 관리</h2><button>닫기</button></div><small>제품과 카테고리를 JSON 파일로 백업하거나 복원합니다.</small><div class="glassActions"><button onclick="exportJSON()"><i data-lucide="download"></i>백업</button><label for="importFileInput"><i data-lucide="upload"></i>불러오기</label>                        <input type="file" id="importFileInput" accept=".json" class="hidden" onchange="importJSON(event)"></div><button onclick="resetSampleData()">샘플 초기화</button></dialog>
+<dialog id="dataPrefs"><div class="glassActions"><h2>데이터 관리</h2><button>닫기</button></div><small>제품과 카테고리를 JSON 파일로 백업하거나 복원합니다.</small><div class="glassActions"><button onclick="exportJSON()"><i data-lucide="download"></i>백업</button><label for="importFileInput"><i data-lucide="upload"></i>불러오기</label>                        <input type="file" id="importFileInput" accept=".json" class="hidden" onchange="importJSON(event)"></div><button data-desk-reset="data" title="샘플 초기화" onclick="resetSampleData()">데이터 초기화</button></dialog>
     <!-- =================================================================== -->
     <!-- MODAL 0: 제품 상세 정보 크게 보기 팝업 -->
     <!-- =================================================================== -->
@@ -736,9 +783,7 @@ body :is([class*=text-amber-],[class*=text-orange-]){color:#914411!important}
                     <div id="detail_compBadge"></div>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
-                    <button onclick="resetDetailModalToSaved()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-rotate-left"></i> 초기화
-                    </button>
+                    <button data-desk-reset="form" onclick="resetDetailModalToSaved()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 transition flex items-center gap-1.5">저장값 복원</button>
                     <button id="detail_saveBtn" onclick="saveDetailModalSimChanges()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white transition flex items-center gap-1.5 hidden">
                         <i class="fa-solid fa-check"></i> 변경사항 저장
                     </button>
@@ -3093,6 +3138,7 @@ showDeskTotals('list',[filtered.length+'종',filtered.length?(filtered.reduce((s
  }
  if(actions){
   note.classList.add('download')
+  if(options.compact)note.style.maxWidth='min(100%,390px)'
   const detail=document.createElement('small')
   detail.textContent=options.detail
   detail.title=options.key
@@ -3119,7 +3165,7 @@ showDeskTotals('list',[filtered.length+'종',filtered.length?(filtered.reduce((s
   timer=setTimeout(()=>{
    note.classList.add('out')
    timer=setTimeout(close,170)
- },actions?8500:Math.min(12000,Math.max(kind==='error'?5000:3200,msg.length*75)))}
+ },actions?(options.durationMs??8500):Math.min(12000,Math.max(kind==='error'?5000:3200,msg.length*75)))}
  note.onmouseenter=note.onfocusin=()=>{clearTimeout(timer);note.classList.remove('out')}
  note.onmouseleave=start
  note.onfocusout=()=>queueMicrotask(start)
