@@ -4,7 +4,7 @@
             </div>
         </section>
 </main></div>
-<dialog id="dataPrefs"><div class="glassActions"><h2>데이터 관리</h2><button>닫기</button></div><small>제품과 카테고리를 JSON 파일로 백업하거나 복원합니다.</small><div class="glassActions"><button onclick="exportJSON()"><i data-lucide="download"></i>백업</button><label for="importFileInput"><i data-lucide="upload"></i>불러오기</label>                        <input type="file" id="importFileInput" accept=".json" class="hidden" onchange="importJSON(event)"></div><button onclick="resetSampleData()">샘플 초기화</button></dialog>
+<dialog id="dataPrefs"><div class="glassActions"><h2>데이터 관리</h2><button>닫기</button></div><small>제품과 카테고리를 JSON 파일로 백업하거나 복원합니다.</small><div class="glassActions"><button onclick="exportJSON()"><i data-lucide="download"></i>백업</button><label for="importFileInput"><i data-lucide="upload"></i>불러오기</label>                        <input type="file" id="importFileInput" accept=".json" class="hidden" onchange="importJSON(event)"></div><button data-desk-reset="data" title="샘플 초기화" onclick="resetSampleData()">데이터 초기화</button></dialog>
     <!-- =================================================================== -->
     <!-- MODAL 0: 제품 상세 정보 크게 보기 팝업 -->
     <!-- =================================================================== -->
@@ -18,9 +18,7 @@
                     <div id="detail_compBadge"></div>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
-                    <button onclick="resetDetailModalToSaved()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-rotate-left"></i> 초기화
-                    </button>
+                    <button data-desk-reset="form" onclick="resetDetailModalToSaved()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 transition flex items-center gap-1.5">저장값 복원</button>
                     <button id="detail_saveBtn" onclick="saveDetailModalSimChanges()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white transition flex items-center gap-1.5 hidden">
                         <i class="fa-solid fa-check"></i> 변경사항 저장
                     </button>
